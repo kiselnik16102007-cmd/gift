@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ð¡ÑÑÐ¿ÑÐ¸Ð·</title>
+  <title>Сюрприз</title>
   <style>
     body { margin: 0; background: #111; color: #eee; font-family: sans-serif; text-align: center; }
     h1 { margin-top: 24px; }
@@ -13,8 +13,8 @@
   </style>
 </head>
 <body>
-  <p>ÐÐ°Ð¶Ð¼Ð¸ ÐºÐ½Ð¾Ð¿ÐºÑ Ð¸Ð»Ð¸ ÐºÐ¾ÑÐ½Ð¸ÑÑ ÑÐºÑÐ°Ð½Ð°</p>
-  <button id="love-start">ÐÐ°ÑÐ°ÑÑ</button>
+  <p>Нажми кнопку или коснись экрана</p>
+  <button id="love-start">Начать</button>
   <canvas id="love-canvas" width="1000" height="700"></canvas>
 
   <script>
@@ -32,18 +32,18 @@
     let last = 0;
     const particles = [];
 
-    // Ð ÑÐºÐ¾Ð¿Ð¸ÑÐ½ÑÐµ Ð±ÑÐºÐ²Ñ: ÐºÐ°Ð¶Ð´Ð°Ñ Ð±ÑÐºÐ²Ð° â Ð½Ð°Ð±Ð¾Ñ Ð»Ð¸Ð½Ð¸Ð¹-Ð¼Ð°Ð·ÐºÐ¾Ð²
+    // Рукописные буквы: каждая буква — набор линий-мазков
     const letters = [
-      [ // Ð
+      [ // А
         [[0, 42], [22, 2], [44, 42]],
         [[11, 28], [33, 28]]
       ],
-      [ // Ð½
+      [ // н
         [[2, 42], [2, 2]],
         [[2, 4], [22, 18], [42, 2]],
         [[42, 2], [42, 42]]
       ],
-      [ // Ñ
+      [ // я
         [[24, 4], [10, 6], [5, 17], [11, 27], [24, 26], [33, 17], [29, 8]],
         [[33, 8], [36, 42]]
       ]
@@ -79,7 +79,7 @@
       ctx.stroke();
     }
 
-    // ÐÐ»Ð¸Ð½Ð° Ð²ÑÐµÑ Ð¼Ð°Ð·ÐºÐ¾Ð², ÑÑÐ¾Ð±Ñ Ð²ÑÐ²Ð¾Ð´Ð¸ÑÑ Ð¸Ñ Ð¿Ð¾ Ð¿Ð¾ÑÑÐ´ÐºÑ
+    // Длина всех мазков, чтобы выводить их по порядку
     function strokeLength(pts) {
       let L = 0;
       for (let i = 1; i < pts.length; i++) {
@@ -180,7 +180,7 @@
         ctx.fillStyle = '#666';
         ctx.font = '20px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('ÐÐ¾ÑÐ½Ð¸ÑÑ ÑÐºÑÐ°Ð½Ð°', W / 2, H / 2);
+        ctx.fillText('Коснись экрана', W / 2, H / 2);
       }
       if (state >= 1) drawHeart(progress);
       if (state >= 2) {
